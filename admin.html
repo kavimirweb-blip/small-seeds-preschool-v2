@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff panel – Small Seeds (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ss.css">
+<style>
+body{background:#F3EBD6;font-size:15.5px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login .card{padding:34px;width:min(400px,100%);display:grid;gap:16px;text-align:center}
+.app{display:none;grid-template-columns:230px 1fr;min-height:100vh}.app.on{display:grid}
+.side{background:var(--leaf-d);color:#EAF4DD;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.side .logo{color:#fff;margin-bottom:18px}.side button{background:none;border:0;color:#EAF4DD;font:800 15px var(--fb);text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;gap:10px;justify-content:space-between}.side button:hover{background:rgba(255,255,255,.09)}.side button.on{background:var(--sun);color:var(--soil)}
+.side .badge{background:var(--coral);color:#fff;border-radius:12px;padding:1px 8px;font-size:12px}.side .out{margin-top:auto;opacity:.75;font-size:13px}
+main{padding:28px 32px 60px;min-width:0}main h1{font-size:clamp(30px,3.4vw,44px);margin-bottom:6px}.sub{color:var(--mute);margin-bottom:22px}
+.tab{display:none}.tab.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.kpi{padding:18px}.kpi b{display:block;font:800 36px var(--fd)}.kpi span{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{padding:22px}.box h3{font-size:20px;margin-bottom:14px}
+.meter{margin:10px 0}.meter .t{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.meter .b{height:14px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.meter .b i{display:block;height:100%;background:var(--leaf);border-radius:9px;}.meter .b i.hot{background:var(--coral)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:14px;overflow:auto;padding-bottom:10px}
+.col{background:rgba(255,255,255,.55);border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:300px}.col.over{background:var(--sun-l);border-color:var(--soil)}.col h3{font-size:15px;margin:4px 6px 10px;display:flex;justify-content:space-between}
+.lead{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:grab;font-size:14px}.lead b{font:800 16px var(--fd);display:block}.lead small{color:var(--mute);font-weight:700;display:block;margin:2px 0}.lead .mv{display:flex;gap:6px;margin-top:8px}.lead .mv button{border:1px solid var(--line);background:var(--paper);border-radius:10px;font:800 12px var(--fb);padding:5px 9px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px}th{background:var(--leaf-l);font:800 12px var(--fb);text-transform:uppercase;letter-spacing:.06em}
+.tw{overflow:auto;border-radius:12px}
+.ab{display:inline-flex;gap:4px}.ab button{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font:800 13px var(--fb);background:#fff;cursor:pointer}.ab button.p{background:var(--leaf-l)}.ab button.a{background:#FBD9D2}
+.sm{padding:8px 14px;font-size:14px}
+.cmp{display:grid;gap:14px;max-width:620px}
+.st{display:inline-block;border-radius:12px;padding:3px 10px;font:800 12px var(--fb);background:var(--leaf-l)}
+@media(max-width:900px){.app.on{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}.side .logo{width:100%;margin:0}.side .out{margin:0}main{padding:20px 16px 60px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.kan{grid-template-columns:repeat(4,240px)}}
+</style></head><body>
+<div class="login" id="login"><div class="card"><a class="logo" href="index.html" style="justify-content:center"><img src="img/logo.png" alt="" style="height:40px;width:auto">Small Seeds</a>
+<h1 style="font-size:30px">Staff panel</h1><span class="tag" style="justify-self:center">Concept demo · PIN 1234</span>
+<div class="field" style="text-align:left"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><span class="err">Wrong PIN. Try 1234.</span></div>
+<button class="btn" id="go">Enter</button><a href="index.html" style="font-size:14px">← Back to website</a></div></div>
+
+<div class="app" id="app"><aside class="side"><a class="logo" href="index.html" style="background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:18px"><img src="img/logo.png" alt="Small Seeds" style="height:36px;width:auto"></a>
+<button class="on" data-t="ov">Overview</button><button data-t="adm">Admissions <span class="badge" id="b1">0</span></button><button data-t="enq">Enquiries <span class="badge" id="b2">0</span></button><button data-t="att">Attendance</button><button data-t="upd">Daily updates</button><button data-t="not">Notices</button><button data-t="set">Settings</button>
+<a class="out" href="parent.html" target="_blank">Open parent app ↗</a><button class="out" id="lo">Log out</button></aside>
+<main>
+<section class="tab on" id="ov"><h1>Good morning</h1><p class="sub">A live look at admissions, capacity and today. Sample data is labelled.</p>
+<div class="kpis"><div class="card kpi"><span>New requests</span><b id="k1">0</b></div><div class="card kpi"><span>Visits booked</span><b id="k2">0</b></div><div class="card kpi"><span>Enrolled</span><b id="k3">0</b></div><div class="card kpi"><span>Present today</span><b id="k4">0</b></div></div>
+<div class="two"><div class="card box"><h3>Seats by program</h3><div id="cap"></div></div><div class="card box"><h3>Admission funnel</h3><div id="fun"></div></div></div></section>
+<section class="tab" id="adm"><h1>Admissions</h1><p class="sub">Drag a card to the next column, or use the buttons. Parents see the status when they track their code.</p><div class="kan" id="kan"></div><p style="margin-top:14px"><button class="btn sm ghost" id="csv">Download CSV</button></p></section>
+<section class="tab" id="enq"><h1>Enquiries</h1><p class="sub">From the website form. Turn the good ones into admissions.</p><div class="tw"><table><thead><tr><th>Child</th><th>Age</th><th>Parent</th><th>Phone</th><th>When</th><th></th></tr></thead><tbody id="eq"></tbody></table></div></section>
+<section class="tab" id="att"><h1>Attendance</h1><p class="sub">Tap Present or Absent. Parents see it in their app.</p><div class="tw"><table><thead><tr><th>Child</th><th>Program</th><th>Today</th></tr></thead><tbody id="at"></tbody></table></div></section>
+<section class="tab" id="upd"><h1>Daily updates</h1><p class="sub">Post meals, naps and activities. They appear instantly in the parent app.</p>
+<div class="card box cmp"><div class="field"><label>For</label><select id="uk"></select></div><div class="field"><label>Type</label><select id="ui"><option value="sun">Arrival / mood</option><option value="apple">Meal</option><option value="moon">Nap</option><option value="paint">Activity</option><option value="book">Story / learning</option><option value="drop">Toilet / change</option></select></div><div class="field"><label>Title</label><input id="ut" placeholder="Snack time"></div><div class="field"><label>Note</label><textarea id="ub" placeholder="Ate all the fruit and drank water."></textarea></div><button class="btn" id="up">Post to parents</button><p id="upok" class="sub" style="margin:0"></p></div></section>
+<section class="tab" id="not"><h1>Notices</h1><p class="sub">Announcements for all parents.</p><div class="card box cmp"><div class="field"><label>Title</label><input id="nt"></div><div class="field"><label>Message</label><textarea id="nb"></textarea></div><button class="btn" id="np">Publish notice</button></div></section>
+<section class="tab" id="set"><h1>Settings</h1><p class="sub">Demo tools.</p><div class="card box cmp"><p>Reset all demo data on this device (admissions, updates, notices).</p><button class="btn sun" id="rs">Reset demo data</button></div></section>
+</main></div>
+<script src="ss.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const today=new Date().toISOString().slice(0,10);
+const COLS=[['new','New request'],['visit','Visit booked'],['offer','Offer made'],['enrolled','Enrolled']];
+function enter(){$('#login').style.display='none';$('#app').classList.add('on');sessionStorage.ss_in=1;all()}
+$('#go').onclick=()=>{const ok=$('#pin').value==='1234';$('#pin').parentNode.classList.toggle('bad',!ok);if(ok)enter()};$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#lo').onclick=()=>{sessionStorage.removeItem('ss_in');location.reload()};
+$$('.side button[data-t]').forEach(b=>b.onclick=()=>{$$('.side button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.tab').forEach(t=>t.classList.remove('on'));$('#'+b.dataset.t).classList.add('on');all()});
+const apps=()=>SS.g('apps',[]);const pn=p=>(SS.PROGRAMS[p]||{name:p}).name;
+function all(){ov();kan();enq();att();users()}
+function ov(){const A=apps(),n=s=>A.filter(a=>a.stage===s).length,K=SS.g('children',[]),att=SS.g('att',{});
+$('#k1').textContent=n('new');$('#k2').textContent=n('visit');$('#k3').textContent=n('enrolled');$('#k4').textContent=K.filter(k=>att[today+'|'+k.id]==='p').length+' / '+K.length;$('#b1').textContent=n('new');$('#b2').textContent=SS.g('enq',[]).length;
+$('#cap').innerHTML=Object.entries(SS.PROGRAMS).map(([k,p])=>{const used=K.filter(c=>c.prog===k).length+A.filter(a=>a.prog===k&&a.stage==='enrolled').length+Math.round(p.cap*(k==='pre'?.55:.4)),pc=Math.min(100,Math.round(used/p.cap*100));return`<div class="meter"><div class="t"><span>${p.name} <small style="color:var(--mute);font-weight:600">${p.age}</small></span><span>${used}/${p.cap}</span></div><div class="b"><i class="${pc>85?'hot':''}" style="width:${pc}%"></i></div></div>`}).join('')+'<p class="sub" style="margin:10px 0 0;font-size:13px">Seat numbers are sample values.</p>';
+const tot=A.length||1;$('#fun').innerHTML=COLS.map(([k,l])=>`<div class="meter"><div class="t"><span>${l}</span><span>${n(k)}</span></div><div class="b"><i style="width:${n(k)/tot*100}%"></i></div></div>`).join('')}
+function kan(){const A=apps();$('#kan').innerHTML=COLS.map(([k,l],ci)=>`<div class="col" data-k="${k}"><h3>${l}<span>${A.filter(a=>a.stage===k).length}</span></h3>${A.filter(a=>a.stage===k).map(a=>`<div class="lead" draggable="true" data-id="${a.id}"><b>${a.child}</b><small>${pn(a.prog)} · ${a.age||''}</small><small>${a.parent} · ${a.phone}</small>${a.visit?`<small>Visit: ${a.visit}</small>`:''}<small>${a.id}</small><div class="mv">${ci>0?'<button data-m="-1">←</button>':''}${ci<3?'<button data-m="1">Move →</button>':''}<a href="tel:${(a.phone||'').replace(/\D/g,'')}" style="font-size:12px;font-weight:800;align-self:center">Call</a></div></div>`).join('')}</div>`).join('');
+$$('.lead').forEach(l=>{l.ondragstart=e=>e.dataTransfer.setData('t',l.dataset.id);l.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mv(l.dataset.id,+b.dataset.m))});
+$$('.col').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');c.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('t'),a=apps().find(x=>x.id===id);if(a){a.stage=c.dataset.k;save(a)}}})}
+function mv(id,d){const a=apps().find(x=>x.id===id),i=COLS.findIndex(c=>c[0]===a.stage);a.stage=COLS[Math.max(0,Math.min(3,i+d))][0];save(a)}
+function save(a){const A=apps().map(x=>x.id===a.id?a:x);SS.s('apps',A);if(a.stage==='enrolled'){const K=SS.g('children',[]);if(!K.find(k=>k.from===a.id)){K.push({id:'c'+Date.now(),from:a.id,name:a.child.split(' ')[0],age:a.age||'',prog:a.prog,parent:a.parent});SS.s('children',K)}}all()}
+function enq(){const E=SS.g('enq',[]);$('#eq').innerHTML=E.length?E.map((e,i)=>`<tr><td><b>${e.child}</b></td><td>${e.age}</td><td>${e.parent}</td><td>${e.phone}</td><td>${new Date(e.when).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td><button class="btn sm" data-i="${i}">Make admission</button></td></tr>`).join(''):'<tr><td colspan="6" style="padding:26px;color:var(--mute)">No enquiries yet. Send one from the website form and it will appear here.</td></tr>';
+$$('#eq button').forEach(b=>b.onclick=()=>{const e=E[+b.dataset.i];const A=apps();A.unshift({id:SS.code(),child:e.child,age:e.age,prog:'pre',parent:e.parent,phone:e.phone,stage:'new',when:Date.now(),visit:''});SS.s('apps',A);E.splice(+b.dataset.i,1);SS.s('enq',E);all()})}
+function att(){const K=SS.g('children',[]),a=SS.g('att',{});$('#at').innerHTML=K.map(k=>{const v=a[today+'|'+k.id];return`<tr><td><b>${k.name}</b> <small style="color:var(--mute)">${k.age}</small></td><td>${pn(k.prog)}</td><td><span class="ab"><button class="${v==='p'?'p':''}" data-k="${k.id}" data-v="p">Present</button><button class="${v==='a'?'a':''}" data-k="${k.id}" data-v="a">Absent</button></span></td></tr>`}).join('');
+$$('#at button').forEach(b=>b.onclick=()=>{const m=SS.g('att',{});m[today+'|'+b.dataset.k]=b.dataset.v;SS.s('att',m);all()})}
+function users(){$('#uk').innerHTML='<option value="all">All children</option>'+SS.g('children',[]).map(k=>`<option value="${k.id}">${k.name}</option>`).join('')}
+$('#up').onclick=()=>{const t=$('#ut').value.trim(),b=$('#ub').value.trim();if(!t){$('#ut').focus();return}const U=SS.g('updates',[]),d=new Date();U.unshift({id:'u'+Date.now(),kid:$('#uk').value,t:d.toTimeString().slice(0,5),icon:$('#ui').value,title:t,body:b,by:'Staff'});SS.s('updates',U);$('#ut').value=$('#ub').value='';$('#upok').textContent='Posted. Open the parent app to see it.'};
+$('#np').onclick=()=>{const t=$('#nt').value.trim();if(!t)return;const N=SS.g('notices',[]);N.unshift({id:'n'+Date.now(),t:Date.now(),title:t,body:$('#nb').value});SS.s('notices',N);$('#nt').value=$('#nb').value='';alert('Published to the parent app.')};
+$('#csv').onclick=()=>{const rows=[['code','child','program','parent','phone','stage','visit']].concat(apps().map(a=>[a.id,a.child,pn(a.prog),a.parent,a.phone,a.stage,a.visit||'']));const u=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='admissions.csv';a.click()};
+$('#rs').onclick=()=>{if(confirm('Reset all demo data on this device?')){SS.reset();all()}};
+if(sessionStorage.ss_in)enter();
+</script></body></html>

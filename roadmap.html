@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What we can build for Small Seeds – roadmap (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ss.css">
+<style>
+.hd{padding:60px 0 30px}.hd h1{font-size:clamp(40px,6vw,84px)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+.tier{padding:26px}.tier h3{font-size:26px;margin:8px 0 12px}.tier ul{padding-left:20px;display:grid;gap:7px;font-size:15.5px}
+.tier.t2{background:var(--sun-l)}.tier.t3{background:var(--leaf-d);color:#EAF4DD}.tier.t3 .eyebrow{color:var(--sun)}.tier.t3 h3{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid .card{padding:26px}.grid h3{font-size:24px;margin-bottom:10px}.grid ul{padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.infra{background:var(--leaf-d);color:#EAF4DD;padding:80px 0;margin:70px 0;border-block:3px solid var(--soil)}.infra h2{color:#fff;font-size:clamp(32px,4vw,56px)}
+.flow{display:flex;align-items:stretch;gap:0;margin:34px 0;flex-wrap:wrap}.node{flex:1;min-width:130px;border:2px solid var(--sun);padding:16px 14px;text-align:center;font-weight:800;font-size:14.5px;position:relative;background:rgba(255,255,255,.05)}.node small{display:block;font-weight:600;opacity:.8;margin-top:4px}
+.node:not(:last-child):after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:2;color:var(--sun);font-size:22px;background:var(--leaf-d)}
+.truth{display:grid;grid-template-columns:1fr 1fr;gap:18px}.truth .card{padding:24px;background:#fff;color:var(--ink)}.truth h3{font-size:22px;margin-bottom:8px;color:var(--leaf-d)}
+.audit{display:grid;gap:12px;margin-top:24px}.audit .row{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--paper)}.audit b{font:800 17px var(--fd)}.audit span{color:var(--soil);font-size:15px}
+.legal{padding:26px;background:var(--sun-l)}
+@media(max-width:860px){.tiers,.grid,.truth,.audit .row{grid-template-columns:1fr}.node:not(:last-child):after{display:none}}
+</style></head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html"><img src="img/logo.png" alt="" style="height:40px;width:auto">Small Seeds</a><nav class="links"><a href="index.html">Website</a><a href="admission.html">Admission</a><a href="parent.html">Parent app</a><a href="admin.html">Staff panel</a></nav><button class="burger" aria-label="Menu">☰</button></div></header>
+<div class="wrap">
+<section class="hd"><span class="eyebrow">Roadmap · for Small Seeds</span><h1 style="margin-top:12px">What we can <span class="mark">grow</span> your site into.</h1><p style="max-width:60ch;margin-top:18px;font-size:19px;color:var(--soil)">The pages you have just seen are working demos: the website, the admission form, a parent app and a staff panel, all connected. Here is everything else we can add, in the order we would do it.</p></section>
+<div class="tiers">
+<div class="card tier reveal"><span class="eyebrow">Phase 1 · weeks 1–2</span><h3>A site parents trust</h3><ul><li>New design (this demo), in your real photos and colours</li><li>Online admission form with tracking code</li><li>Enquiry inbox, call-back and WhatsApp buttons</li><li>Fast on phones, found on Google (SEO, Maps, schema)</li><li>Fix the content problems listed below</li></ul></div>
+<div class="card tier t2 reveal"><span class="eyebrow">Phase 2 · weeks 3–6</span><h3>Run admissions online</h3><ul><li>Staff panel: pipeline, visits, offers, seats left</li><li>Document upload and checklist per child</li><li>Visit-slot booking with SMS / WhatsApp reminders</li><li>Online fee payment (UPI, cards) and receipts</li><li>Digital admission form and e-signature</li></ul></div>
+<div class="card tier t3 reveal"><span class="eyebrow">Phase 3 · weeks 6–12</span><h3>The parent app</h3><ul><li>Installable app (no app store needed)</li><li>Daily updates, photos, attendance, notices</li><li>Safe pick-up code, authorised people list</li><li>Live camera tile for your CCTV</li><li>Parent–teacher chat, fee reminders</li></ul></div></div>
+
+<h2 style="font-size:clamp(30px,3.6vw,48px);margin:60px 0 22px">More we can add</h2>
+<div class="grid">
+<div class="card reveal"><h3>For parents</h3><ul><li>Virtual tour of each centre (photos or 360°)</li><li>Fee calculator by program and timing</li><li>Event calendar, holiday list, term dates</li><li>Photo gallery with parent-only albums</li><li>Referral invites (“bring a friend”)</li></ul></div>
+<div class="card reveal"><h3>For staff</h3><ul><li>Attendance and incident log</li><li>Staff rota, leave, training records</li><li>Careers page with an applications inbox</li><li>Daily report templates to save teachers time</li><li>Multi-centre dashboard for your Delhi centres</li></ul></div>
+<div class="card reveal"><h3>For growth</h3><ul><li>Google Business profile and reviews setup</li><li>Landing pages for each area you serve</li><li>Blog and parent resources, done properly</li><li>Meta / Google ads with admission tracking</li><li>WhatsApp broadcast to waiting-list families</li></ul></div>
+<div class="card reveal"><h3>For you, the owner</h3><ul><li>One dashboard: enquiries, conversions, revenue</li><li>Monthly report on where parents came from</li><li>Export to Excel / Tally for your accountant</li><li>Roles: director, centre head, teacher, front desk</li></ul></div></div></div>
+
+<section class="infra"><div class="wrap"><span class="eyebrow" style="color:var(--sun)">Speed, uptime and load balancing</span><h2 style="margin-top:12px">Built to stay up when admissions open.</h2>
+<p style="max-width:64ch;margin-top:14px;opacity:.9">Admission season is a spike: many parents at once. We design for that in layers, and add only what you need.</p>
+<div class="flow"><div class="node">Parent's phone</div><div class="node">CDN<small>cached worldwide, DDoS shield</small></div><div class="node">Load balancer<small>spreads traffic</small></div><div class="node">App servers ×2+<small>auto-scale</small></div><div class="node">Database<small>daily backups</small></div></div>
+<div class="truth"><div class="card"><h3>The honest version</h3><p>Your public website is mostly pages and images. Served from a CDN, it handles thousands of visitors at once with no load balancer at all. A load balancer only matters once there is a live app with logins and a database (the parent app and staff panel). For a school of your size, two small servers behind a load balancer is already generous. We will not sell you a data centre.</p></div>
+<div class="card"><h3>What we would set up</h3><ul style="padding-left:20px;display:grid;gap:6px"><li>CDN and image optimisation for the website</li><li>Caching and compression, near-instant pages</li><li>Managed database with automatic daily backups</li><li>Load balancing and auto-scaling for the app</li><li>Uptime alerts to your phone, error monitoring</li><li>CCTV streamed via a video service, not your server</li></ul></div></div></div></section>
+
+<div class="wrap"><div class="card legal reveal"><span class="eyebrow">Children's data</span><h3 style="font-size:26px;margin:8px 0 8px">Privacy done properly</h3><p style="max-width:70ch">You hold photos and records of small children. We build with parental consent on every form, parent-only access to photos and live views, staff roles and activity logs, encrypted storage and a clear privacy page. India's Digital Personal Data Protection Act, 2023 expects verifiable parental consent for children's data, so we plan for it from day one.</p></div>
+
+<h2 style="font-size:clamp(30px,3.6vw,48px);margin:70px 0 8px">What we found on the current site</h2><p style="color:var(--mute);max-width:60ch">Small things that quietly cost you trust. All fixed in the redesign.</p>
+<div class="audit">
+<div class="row"><b>Another school's name appears</b><span>The Contact and Careers pages mention “Imagine Early Education &amp; Childcare”. A parent will wonder who they are talking to.</span></div>
+<div class="row"><b>Copied benefits text</b><span>Careers lists a 401(K) and US-style insurance, which do not apply in India.</span></div>
+<div class="row"><b>Two phone numbers</b><span>The home page shows +91 88106 01942, the contact page says 80760 12401, and the chat button uses a third. Pick one main number.</span></div>
+<div class="row"><b>Images from another website</b><span>Program photos load from footprintseducation.in, a different school's site. If they change it, yours breaks, and they are not your children.</span></div>
+<div class="row"><b>Typos and leftovers</b><span>“Dream come trur”, “Programms”, “Infact”, “Salaruy”, plus an ad line “Social Chat is free, download…” on every page.</span></div>
+<div class="row"><b>Pages with almost no content</b><span>Parent Resources is two headings. Fees, timings and centre locations are not stated.</span></div>
+<div class="row"><b>Unclear admission path</b><span>“Admission Open” leads to a contact form with a “Father name” field only. No visit booking, no checklist, no tracking.</span></div></div>
+<div style="padding:50px 0 80px;text-align:center"><a class="btn sun" href="index.html">← Back to the website demo</a></div></div>
+<footer class="foot"><div class="wrap"><small style="margin:0;border:0;padding:0">Concept by Kavimir. Sample data throughout; real photos, timings, fees and centre details to be added with Small Seeds.</small></div></footer>
+<script src="ss.js"></script></body></html>

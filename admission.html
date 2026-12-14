@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admission – Small Seeds (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ss.css">
+<style>
+.page{padding:44px 0 90px}.head{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end;margin-bottom:30px}
+.head h1{font-size:clamp(38px,5vw,68px)}
+.layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+.side{position:sticky;top:92px}.side .pic{border:1px solid var(--line);border-radius:12px;background:linear-gradient(#CFE8EF,#F3F8E9);overflow:hidden;}
+.side svg{width:100%;height:auto}.side .cap{padding:14px 18px;font:800 15px var(--fd);border-top:1px solid var(--line);background:var(--paper)}
+.steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.steps span{font:800 13px var(--fb);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);opacity:.55}.steps span.on{background:var(--sun);opacity:1}.steps span.done{background:var(--leaf-l);opacity:1}
+.panel{padding:32px;display:none;gap:18px}.panel.on{display:grid}.panel h2{font-size:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;cursor:pointer;text-align:left;font:inherit;}.opt:hover{transform:translateY(-3px)}.opt b{display:block;font:800 18px var(--fd)}.opt small{color:var(--mute);font-weight:600}.opt.on{background:var(--leaf-l);}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.slots button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 6px;font:800 14px var(--fb);cursor:pointer}.slots button.on{background:var(--sun)}
+.docs{display:grid;gap:10px}.docs label{display:flex;gap:12px;align-items:center;border:1px dashed #B9C7D6;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}.docs input{width:22px;height:22px;accent-color:var(--leaf-d)}
+.done{display:none;text-align:center;padding:40px 28px}.done.on{display:block}.done h2{font-size:40px}.code{display:inline-block;font:800 30px var(--fd);background:var(--sun-l);border:3px dashed var(--soil);border-radius:12px;padding:12px 24px;margin:16px 0;letter-spacing:.04em}
+.track{margin-top:40px;padding:26px;display:grid;gap:12px}.track .row{display:flex;gap:10px;flex-wrap:wrap}.track input{flex:1;min-width:180px}
+.pbar{display:flex;gap:6px;margin:16px 0}.pbar i{flex:1;height:10px;border-radius:6px;background:var(--line)}.pbar i.on{background:var(--leaf)}
+.sum{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;display:grid;gap:4px;text-align:left}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side{position:static;display:none}.opts,.slots{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html"><img src="img/logo.png" alt="" style="height:40px;width:auto">Small Seeds</a><nav class="links"><a href="index.html">Home</a><a href="parent.html">Parent app</a><a href="admin.html">Staff</a></nav><button class="burger" aria-label="Menu">☰</button></div></header>
+<main class="page"><div class="wrap">
+<div class="head"><div><span class="eyebrow">Online admission · concept</span><h1 style="margin-top:10px">Apply for admission</h1></div><span class="tag">Demo: saved only on this device, shows in the staff panel</span></div>
+<div class="layout">
+<aside class="side"><div class="pic"><img src="img/g3.jpg" alt="A teacher with two children" style="width:100%;aspect-ratio:4/5;object-fit:cover"><div class="cap" id="cap">Step 1 of 4: about your child</div></div></aside>
+<div>
+<div class="steps" id="steps"><span class="on">1 Child</span><span>2 Program</span><span>3 Parent &amp; visit</span><span>4 Documents</span></div>
+<form class="card" id="form" novalidate>
+<section class="panel on" data-s="0"><h2>About your child</h2>
+<div class="two"><div class="field"><label for="a1">Child's full name</label><input id="a1" autocomplete="off"><span class="err">Please add the name.</span></div><div class="field"><label for="a2">Date of birth</label><input id="a2" type="date"><span class="err">Please pick the date of birth.</span></div></div>
+<div class="two"><div class="field"><label for="a3">Gender (optional)</label><select id="a3"><option value="">Prefer not to say</option><option>Girl</option><option>Boy</option></select></div><div class="field"><label for="a4">Allergies or medical notes</label><input id="a4" placeholder="None / tell us"></div></div>
+<div class="nav2"><span></span><button type="button" class="btn" data-next>Next →</button></div></section>
+<section class="panel" data-s="1"><h2>Which program?</h2>
+<div class="opts" id="opts"><button type="button" class="opt" data-p="day"><b>Day Care</b><small>6 months – 2 years</small></button><button type="button" class="opt" data-p="pre"><b>Preschool</b><small>3 – 6 years</small></button><button type="button" class="opt" data-p="after"><b>After Care</b><small>4 – 8 years</small></button></div>
+<span class="err" id="perr" style="color:#B33A25;font-weight:700;display:none">Please choose a program.</span>
+<div class="two"><div class="field"><label for="b1">Preferred start</label><select id="b1"><option>As soon as possible</option><option>Next month</option><option>Next academic session</option></select></div><div class="field"><label for="b2">Timing</label><select id="b2"><option>Full day</option><option>Half day</option><option>After school only</option></select></div></div>
+<div class="nav2"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Next →</button></div></section>
+<section class="panel" data-s="2"><h2>Parent and a visit</h2>
+<div class="two"><div class="field"><label for="c1">Parent's name</label><input id="c1"><span class="err">Please add your name.</span></div><div class="field"><label for="c2">Phone</label><input id="c2" inputmode="tel" placeholder="10-digit mobile"><span class="err">Enter a 10-digit number.</span></div></div>
+<div class="field"><label for="c3">Email (optional)</label><input id="c3" type="email"></div>
+<div class="field"><label>Pick a visit time</label><div class="slots" id="slots"><button type="button">Mon 10:00</button><button type="button">Tue 11:30</button><button type="button">Wed 10:00</button><button type="button">Thu 4:00</button><button type="button">Fri 10:30</button><button type="button">Fri 4:30</button><button type="button">Call me first</button><button type="button">Any day</button></div></div>
+<div class="nav2"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Next →</button></div></section>
+<section class="panel" data-s="3"><h2>Documents checklist</h2><p style="color:var(--mute)">Tick what you have. You can bring the rest to the visit. (Final list to be confirmed by Small Seeds.)</p>
+<div class="docs"><label><input type="checkbox"> Child's birth certificate</label><label><input type="checkbox"> Immunisation record</label><label><input type="checkbox"> Parent ID proof</label><label><input type="checkbox"> Address proof</label><label><input type="checkbox"> Recent passport photos</label></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14.5px"><input id="consent" type="checkbox" style="width:22px;height:22px;accent-color:var(--leaf-d);margin-top:2px"> I am the parent or guardian and agree to Small Seeds storing these details to process this admission.</label><span class="err" id="cerr" style="color:#B33A25;font-weight:700;display:none">Please tick to continue.</span>
+<div class="nav2"><button type="button" class="btn ghost" data-prev>← Back</button><button type="submit" class="btn sun">Submit admission request</button></div></section>
+</form>
+<div class="card done" id="done"><h2>Request received</h2><p>Your request is with the Small Seeds team. Keep this tracking code:</p><div class="code" id="code"></div>
+<div class="sum" id="sum"></div><p style="margin:16px 0">Next: we call you to confirm the visit, then share the offer and fee schedule.</p><a class="btn" id="dwa" target="_blank" rel="noopener" href="#">Send it on WhatsApp too</a> <a class="btn ghost" href="index.html">Back home</a></div>
+<div class="card track"><h3 style="font-size:24px">Already applied? Track it.</h3><div class="row"><input id="tc" class="field" style="font:600 16px var(--fb);padding:14px 16px;border:1px solid var(--line);border-radius:12px" placeholder="Tracking code, e.g. SS-2026-0102"><button class="btn sm" id="tb" type="button">Check status</button></div><div id="tr"></div></div>
+</div></div></div></main>
+<script src="ss.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let step=0,prog='',slot='';
+const caps=['Step 1 of 4: about your child','Step 2 of 4: the right stage','Step 3 of 4: a time to visit','Step 4 of 4: nearly there'];
+function show(n){step=n;$$('.panel').forEach((p,i)=>p.classList.toggle('on',i===n));$$('#steps span').forEach((s,i)=>s.className=i<n?'done':i===n?'on':'');$('#cap').textContent=caps[n];
+scrollTo(0,0)}
+function valid(n){let ok=true;const chk=(id,f)=>{const e=$('#'+id),g=f(e.value);e.parentNode.classList.toggle('bad',!g);if(!g)ok=false};
+if(n==0){chk('a1',v=>v.trim());chk('a2',v=>v)}if(n==1){const bad=!prog;$('#perr').style.display=bad?'block':'none';if(bad)ok=false}
+if(n==2){chk('c1',v=>v.trim());chk('c2',v=>v.replace(/\D/g,'').length>=10)}return ok}
+$$('[data-next]').forEach(b=>b.onclick=()=>{if(valid(step))show(step+1)});$$('[data-prev]').forEach(b=>b.onclick=()=>show(step-1));
+$$('.opt').forEach(o=>o.onclick=()=>{$$('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');prog=o.dataset.p;$('#perr').style.display='none'});
+$$('#slots button').forEach(b=>b.onclick=()=>{$$('#slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.textContent});
+$('#form').onsubmit=e=>{e.preventDefault();const c=$('#consent').checked;$('#cerr').style.display=c?'none':'block';if(!c)return;
+const id=SS.code(),a={id,child:$('#a1').value,dob:$('#a2').value,age:'DOB '+$('#a2').value,medical:$('#a4').value,prog,start:$('#b1').value,timing:$('#b2').value,parent:$('#c1').value,phone:$('#c2').value,email:$('#c3').value,visit:slot,stage:'new',when:Date.now()};
+const L=SS.g('apps',[]);L.unshift(a);SS.s('apps',L);$('#form').style.display='none';$('#steps').style.display='none';$('#done').classList.add('on');$('#code').textContent=id;
+$('#sum').innerHTML=`<span><b>Child:</b> ${a.child}</span><span><b>Program:</b> ${SS.PROGRAMS[prog].name}</span><span><b>Parent:</b> ${a.parent} · ${a.phone}</span><span><b>Visit:</b> ${slot||'to be arranged'}</span>`;
+$('#dwa').href=SS.WAlink(`Hello Small Seeds, I submitted an admission request for ${a.child} (${SS.PROGRAMS[prog].name}). Tracking code ${id}.`);scrollTo(0,0)};
+const ST={new:0,visit:1,offer:2,enrolled:3},STN={new:'Request received',visit:'Visit booked',offer:'Offer made',enrolled:'Enrolled. Welcome!'};
+$('#tb').onclick=()=>{const c=$('#tc').value.trim().toUpperCase(),a=SS.g('apps',[]).find(x=>x.id===c);$('#tr').innerHTML=a?`<div class="pbar">${[0,1,2,3].map(i=>`<i class="${i<=ST[a.stage]?'on':''}"></i>`).join('')}</div><b>${a.child}: ${STN[a.stage]||a.stage}</b>`:'<p style="color:#B33A25;font-weight:700">No application with that code on this device.</p>'};
+show(0);
+</script></body></html>

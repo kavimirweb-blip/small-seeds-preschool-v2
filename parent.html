@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parent app – Small Seeds (concept)</title><meta name="theme-color" content="#2F7A4B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ss.css">
+<style>
+body{background:#E9E1C9}
+.stage{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.dev{width:min(420px,100%);height:min(860px,calc(100vh - 48px));background:var(--cream);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.bar{background:var(--leaf-d);color:#fff;padding:18px 20px 16px;display:flex;align-items:center;gap:12px}
+.bar a{color:#fff;text-decoration:none;font-size:22px}.bar h1{font-size:18px;flex:1;color:#fff}
+.kids{display:flex;gap:8px;padding:12px 16px;background:var(--leaf-l);overflow:auto}.kids button{flex:none;display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font:800 14px var(--fb);cursor:pointer}.kids button.on{background:var(--sun)}.kids i{width:28px;height:28px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-style:normal;font:800 13px var(--fd)}
+.body{flex:1;overflow:auto;padding:16px 16px 90px}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 2px 14px;font:800 11px var(--fb);color:var(--mute);cursor:pointer;display:grid;gap:4px;justify-items:center}.tabs button.on{color:var(--leaf-d)}.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sec{display:none;gap:14px}.sec.on{display:grid}
+.hi{background:var(--sun-l);border:1px solid var(--line);border-radius:12px;padding:16px}.hi h2{font-size:22px}.hi p{font-size:14px;color:var(--soil)}
+.live{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#16402A;color:#fff;position:relative}.live svg{width:100%;aspect-ratio:16/8;object-fit:cover}.live .t{position:absolute;left:12px;top:10px;font:800 12px var(--fb);display:flex;gap:7px;align-items:center}.live .t i{width:9px;height:9px;border-radius:50%;background:#FF5A4A;animation:b 1.2s infinite}@keyframes b{50%{opacity:.2}}
+.live small{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:8px;font:800 10px var(--fb)}
+.it{display:grid;grid-template-columns:46px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.it i{font-style:normal;width:46px;height:46px;border-radius:8px;background:var(--leaf-l);color:var(--leaf-d);display:grid;place-items:center;font:700 10px var(--fb);letter-spacing:.04em}.it b{font:800 16px var(--fd);display:block}.it p{font-size:14px;line-height:1.4}.it small{color:var(--mute);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 15px;align-items:center;font-weight:700}
+.ok{color:var(--leaf);font-weight:800}.due{color:#B33A25;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font:800 12px var(--fb)}.cal span{padding:9px 0;border-radius:10px;background:var(--paper);border:1px solid var(--line)}.cal .p{background:var(--leaf-l);border-color:var(--leaf)}.cal .a{background:#FBD9D2;border-color:#E8664F}.cal .h{opacity:.4}
+.pick{text-align:center;padding:20px}.pick .otp{font:800 44px var(--fd);letter-spacing:.2em;margin:10px 0;background:var(--sun-l);border:3px dashed var(--soil);border-radius:12px;padding:10px}
+.btn{width:100%;justify-content:center}
+.note{font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:480px){.stage{padding:0}.dev{border:0;border-radius:0;height:100vh;}}
+</style></head><body><div class="stage"><div class="dev">
+<div class="bar"><a href="index.html" aria-label="Back">‹</a><h1>Small Seeds</h1><span class="tag" style="font-size:10px;background:#fff">Concept demo</span></div>
+<div class="kids" id="kids"></div>
+<div class="body">
+<section class="sec on" id="t-today"><div class="hi"><h2 id="hi"></h2><p>Here is what is happening today. Sample data until your centre is connected.</p></div>
+<div class="live"><span class="t"><i></i>LIVE · <span id="lroom">Preschool room</span></span><div style="aspect-ratio:16/8;display:grid;place-items:center;background:#0E2238;color:#9FB6CC;font:600 14px var(--fb);text-align:center;padding:10px">Live camera view<br><span style="font-weight:400;font-size:12px">Your CCTV feed appears here</span></div><small>DEMO VIEW</small></div>
+<div id="feed" style="display:grid;gap:10px"></div></section>
+<section class="sec" id="t-att"><div class="hi"><h2>Attendance</h2><p id="attp"></p></div><div class="cal" id="cal"></div></section>
+<section class="sec" id="t-fee"><div class="hi"><h2>Fees</h2><p><span class="tag">Sample amounts</span> The real fee schedule goes here.</p></div>
+<div class="row"><span>Monthly fee<br><small style="color:var(--mute)">Due 5th</small></span><span class="ok">₹ 0,000 · Paid</span></div><div class="row"><span>Activity fee<br><small style="color:var(--mute)">Due 5th</small></span><span class="due">₹ 0,000 · Due</span></div><button class="btn sun" onclick="alert('Demo: this opens UPI / card payment (for example Razorpay) in the real app.')">Pay now (UPI / card)</button></section>
+<section class="sec" id="t-not"><div class="hi"><h2>Notices</h2><p>Messages from the centre.</p></div><div id="nots" style="display:grid;gap:10px"></div></section>
+<section class="sec" id="t-pick"><div class="hi"><h2>Safe pick-up</h2><p>Only people you authorise can collect your child.</p></div>
+<div class="card pick"><b>Today's pick-up code</b><div class="otp" id="otp">----</div><p style="font-size:14px">Show this to the teacher at the door.</p><button class="btn ghost" id="nw" style="margin-top:12px">New code</button></div>
+<div class="row"><span>Authorised: Parent (sample)</span><span class="ok">✓</span></div><div class="row"><span>Authorised: Grandparent (sample)</span><span class="ok">✓</span></div><button class="btn" onclick="alert('Demo: adds a person with their photo ID check.')">+ Add authorised person</button></section>
+<p class="note" style="margin-top:20px">Concept by Kavimir · data stays on this device</p></div>
+<nav class="tabs" id="tabs">
+<button class="on" data-t="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Today</button>
+<button data-t="att"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Attendance</button>
+<button data-t="fee"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18"/></svg>Fees</button>
+<button data-t="not"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>Notices</button>
+<button data-t="pick"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Pick-up</button></nav>
+</div></div>
+<script src="ss.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let kid=SS.g('kid','c1');
+function kids(){const ks=SS.g('children',[]);if(!ks.find(k=>k.id===kid))kid=ks[0].id;$('#kids').innerHTML=ks.map(k=>`<button class="${k.id===kid?'on':''}" data-k="${k.id}"><i>${k.name[0]}</i>${k.name}</button>`).join('');$$('#kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;SS.s('kid',kid);render()})}
+function render(){kids();const k=SS.g('children').find(x=>x.id===kid);$('#hi').textContent='Hello! '+k.name+"'s day";$('#lroom').textContent=k.prog==='day'?'Day care room':'Preschool room';
+const ups=SS.g('updates',[]).filter(u=>u.kid==='all'||u.kid===kid);$('#feed').innerHTML=ups.length?ups.map(u=>`<div class="it"><i>${SS.ico[u.icon]||'INFO'}</i><div><b>${u.title}</b><p>${u.body}</p><small>${u.t} · ${u.by||'Teacher'}</small></div></div>`).join(''):'<p class="note">No updates yet today.</p>';
+const att=SS.g('att',{}),today=new Date().toISOString().slice(0,10);const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5),w=d.getDay(),key=d.toISOString().slice(0,10);let c='h',l=d.getDate();if(w>0&&w<6){const v=att[key+'|'+kid];c=v==='a'?'a':(v==='p'||key!==today&&(d.getDate()+kid.charCodeAt(1))%7!==0)?'p':'p'}days.push(`<span class="${c}">${l}</span>`)}$('#cal').innerHTML=days.join('');$('#attp').textContent='Last 14 days (sample). Green present, red absent, faded weekend.';
+$('#nots').innerHTML=SS.g('notices',[]).map(n=>`<div class="it"><i>NOTICE</i><div><b>${n.title}</b><p>${n.body}</p><small>${new Date(n.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></div></div>`).join('')}
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.sec').forEach(s=>s.classList.remove('on'));$('#t-'+b.dataset.t).classList.add('on');$('.body').scrollTop=0});
+const otp=()=>$('#otp').textContent=String(Math.floor(1000+Math.random()*9000));$('#nw').onclick=otp;otp();
+render();addEventListener('storage',render);setInterval(render,4000);
+</script></body></html>
